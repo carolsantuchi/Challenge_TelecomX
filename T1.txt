@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. Leitura dos dados
+vendas = pd.read_csv("dados_vendas.csv")
+avaliacoes = pd.read_csv("avaliacoes.csv")
+custos = pd.read_csv("custos_frete.csv")
+
+# 2. Cálculos principais
+faturamento = vendas.groupby("loja")["valor_venda"].sum()
+vendas_categoria = vendas.groupby("categoria")["valor_venda"].sum()
+satisfacao = avaliacoes.groupby("loja")["nota"].mean()
+frete_medio = custos.groupby("loja")["frete"].mean()
+
+# 3. Visualizações
+plt.figure(figsize=(12,8))
+
+plt.subplot(2,2,1)
+faturamento.plot(kind="bar", title="Faturamento por Loja")
+
+plt.subplot(2,2,2)
+vendas_categoria.plot(kind="bar", title="Vendas por Categoria")
+
+plt.subplot(2,2,3)
+satisfacao.plot(kind="bar", title="Satisfação Média por Loja")
+
+plt.subplot(2,2,4)
+frete_medio.plot(kind="bar", title="Frete Médio por Loja")
+
+plt.tight_layout()
+plt.show()
